@@ -1,0 +1,1314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Serena Chechile | Senior Director of Design</title>
+  <meta name="description" content="Serena Chechile — Senior Director of Design. 30+ years building high-performing design organizations and connecting design to business outcomes.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,300;1,400&display=swap" rel="stylesheet">
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy:      #1E2761;
+      --accent:    #4361EE;
+      --white:     #FFFFFF;
+      --bg:        #F8F9FA;
+      --text:      #374151;
+      --muted:     #9CA3AF;
+      --border:    #E5E7EB;
+      --ice-blue:  #CADCFC;
+      --card-navy: #253490;
+      --shadow-sm: 0 1px 4px rgba(0,0,0,0.06);
+      --shadow:    0 2px 12px rgba(0,0,0,0.08);
+      --shadow-md: 0 4px 24px rgba(0,0,0,0.12);
+    }
+
+    html { scroll-behavior: smooth; font-size: 16px; }
+
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      color: var(--text);
+      background: var(--white);
+      overflow-x: hidden;
+      line-height: 1.6;
+    }
+
+    /* ─── NAV ─────────────────────────────────────────── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      background: rgba(255,255,255,0.96);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      transition: box-shadow .3s;
+    }
+    nav.scrolled { box-shadow: 0 2px 20px rgba(0,0,0,0.1); }
+
+    .nav-inner {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 2rem;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .nav-logo {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--navy);
+      text-decoration: none;
+      letter-spacing: -.02em;
+      white-space: nowrap;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.75rem;
+      list-style: none;
+    }
+    .nav-links a {
+      text-decoration: none;
+      font-size: .82rem;
+      font-weight: 500;
+      color: var(--text);
+      letter-spacing: .02em;
+      text-transform: uppercase;
+      transition: color .2s;
+      position: relative;
+      padding-bottom: 2px;
+    }
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -2px; left: 0;
+      width: 0; height: 2px;
+      background: var(--accent);
+      transition: width .25s;
+    }
+    .nav-links a:hover,
+    .nav-links a.active { color: var(--accent); }
+    .nav-links a:hover::after,
+    .nav-links a.active::after { width: 100%; }
+
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      background: none;
+      border: none;
+      padding: 4px;
+    }
+    .hamburger span {
+      display: block;
+      width: 22px; height: 2px;
+      background: var(--navy);
+      border-radius: 2px;
+      transition: all .3s;
+    }
+    .hamburger.open span:nth-child(1) { transform: rotate(45deg) translate(5px,5px); }
+    .hamburger.open span:nth-child(2) { opacity: 0; }
+    .hamburger.open span:nth-child(3) { transform: rotate(-45deg) translate(5px,-5px); }
+
+    @media (max-width: 860px) {
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 64px; left: 0; right: 0;
+        flex-direction: column;
+        background: var(--white);
+        border-bottom: 1px solid var(--border);
+        padding: 1.25rem 2rem;
+        gap: 1rem;
+      }
+      .nav-links.open { display: flex; }
+      .hamburger { display: flex; }
+    }
+
+    /* ─── SHARED ──────────────────────────────────────── */
+    section { padding: 6rem 2rem; }
+    .container { max-width: 1100px; margin: 0 auto; }
+
+    .section-eyebrow {
+      font-size: .75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: .1em;
+      color: var(--accent);
+      margin-bottom: .5rem;
+    }
+    .section-title {
+      font-size: clamp(1.75rem, 3vw, 2.4rem);
+      font-weight: 800;
+      color: var(--navy);
+      letter-spacing: -.03em;
+      line-height: 1.15;
+      margin-bottom: .5rem;
+    }
+    .section-sub {
+      font-size: 1rem;
+      color: var(--muted);
+      font-style: italic;
+      font-weight: 300;
+      margin-bottom: 3rem;
+    }
+
+    /* fade-up animation */
+    .fade-up {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity .65s ease, transform .65s ease;
+    }
+    .fade-up.visible { opacity: 1; transform: translateY(0); }
+    .delay-1 { transition-delay: .08s; }
+    .delay-2 { transition-delay: .16s; }
+    .delay-3 { transition-delay: .24s; }
+    .delay-4 { transition-delay: .32s; }
+    .delay-5 { transition-delay: .40s; }
+    .delay-6 { transition-delay: .48s; }
+    .delay-7 { transition-delay: .56s; }
+
+    /* ─── HERO ────────────────────────────────────────── */
+    #hero {
+      min-height: 100vh;
+      background: var(--navy);
+      display: flex;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+      padding: 0;
+    }
+    .hero-accent-bar {
+      position: absolute;
+      left: 0; top: 0; bottom: 0;
+      width: 8px;
+      background: var(--accent);
+    }
+    /* subtle background texture */
+    #hero::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 80% 50%, rgba(67,97,238,.12) 0%, transparent 60%);
+      pointer-events: none;
+    }
+    .hero-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 9rem 2rem 5rem;
+      width: 100%;
+      position: relative;
+      z-index: 1;
+    }
+    .hero-name {
+      font-size: clamp(2.8rem, 7vw, 5.2rem);
+      font-weight: 800;
+      color: var(--white);
+      letter-spacing: -.04em;
+      line-height: 1.0;
+      margin-bottom: 1.1rem;
+    }
+    .hero-title {
+      font-size: clamp(1.1rem, 2.5vw, 1.45rem);
+      font-weight: 300;
+      color: var(--ice-blue);
+      margin-bottom: .6rem;
+      letter-spacing: .01em;
+    }
+    .hero-tagline {
+      font-size: 1rem;
+      font-style: italic;
+      font-weight: 300;
+      color: var(--ice-blue);
+      opacity: .85;
+      margin-bottom: 3.5rem;
+    }
+    .hero-divider {
+      width: 100%;
+      height: 1px;
+      background: rgba(255,255,255,.12);
+      margin-bottom: 3.5rem;
+    }
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 2rem;
+    }
+    .hero-stat-val {
+      font-size: clamp(1.6rem, 3vw, 2.2rem);
+      font-weight: 800;
+      color: var(--accent);
+      letter-spacing: -.03em;
+      line-height: 1;
+    }
+    .hero-stat-lbl {
+      font-size: .8rem;
+      color: var(--ice-blue);
+      font-weight: 300;
+      margin-top: .3rem;
+      line-height: 1.4;
+    }
+    .hero-scroll {
+      position: absolute;
+      bottom: 2.5rem;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: .4rem;
+      color: rgba(202,220,252,.5);
+      font-size: .7rem;
+      text-transform: uppercase;
+      letter-spacing: .12em;
+      animation: bounce 2.2s ease-in-out infinite;
+      cursor: pointer;
+      text-decoration: none;
+    }
+    @keyframes bounce {
+      0%,100% { transform: translateX(-50%) translateY(0); }
+      50%      { transform: translateX(-50%) translateY(7px); }
+    }
+    @media (max-width: 600px) {
+      .hero-stats { grid-template-columns: repeat(2,1fr); }
+    }
+
+    /* ─── ABOUT ───────────────────────────────────────── */
+    #about { background: var(--white); }
+
+    .cred-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.25rem;
+      margin-bottom: 2.75rem;
+    }
+    .cred-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.75rem 1.25rem 1.5rem;
+      position: relative;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      transition: transform .2s, box-shadow .2s;
+    }
+    .cred-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); }
+    .cred-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 4px;
+      background: var(--accent);
+    }
+    .cred-val {
+      font-size: 2.5rem;
+      font-weight: 800;
+      color: var(--navy);
+      letter-spacing: -.04em;
+      line-height: 1;
+      margin-bottom: .5rem;
+    }
+    .cred-lbl {
+      font-size: .85rem;
+      color: var(--text);
+      font-weight: 400;
+      line-height: 1.45;
+    }
+    .bio {
+      font-size: 1.05rem;
+      color: var(--text);
+      line-height: 1.75;
+      font-weight: 300;
+      max-width: 800px;
+      margin-bottom: 2.25rem;
+    }
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .75rem;
+    }
+    .tag {
+      background: var(--navy);
+      color: var(--white);
+      font-size: .78rem;
+      font-weight: 500;
+      padding: .5rem 1.1rem;
+      border-radius: 4px;
+      letter-spacing: .01em;
+    }
+    @media (max-width: 768px) { .cred-grid { grid-template-columns: repeat(2,1fr); } }
+
+    /* ─── JOURNEY ─────────────────────────────────────── */
+    #journey { background: var(--bg); }
+
+    .timeline-wrap { position: relative; }
+    .timeline-track {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1rem;
+      position: relative;
+    }
+    .timeline-track::before {
+      content: '';
+      position: absolute;
+      top: 80px;
+      left: calc(12.5%);
+      right: calc(12.5%);
+      height: 2px;
+      background: var(--border);
+      z-index: 0;
+    }
+    .stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      position: relative;
+    }
+    .stage-role {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1.25;
+      height: 52px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      margin-bottom: .5rem;
+    }
+    .stage.active .stage-role { color: var(--accent); }
+    .stage-vline {
+      width: 2px;
+      height: 24px;
+      background: var(--border);
+    }
+    .stage.active .stage-vline { background: var(--accent); }
+    .stage-dot {
+      width: 14px; height: 14px;
+      border-radius: 50%;
+      background: var(--navy);
+      z-index: 1;
+      margin-bottom: .75rem;
+      flex-shrink: 0;
+    }
+    .stage.active .stage-dot { background: var(--accent); box-shadow: 0 0 0 4px rgba(67,97,238,.2); }
+    .stage-period {
+      font-size: .72rem;
+      font-weight: 600;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: .09em;
+      margin-bottom: .65rem;
+    }
+    .stage-desc {
+      font-size: .875rem;
+      color: var(--text);
+      line-height: 1.65;
+      font-weight: 300;
+      margin-bottom: .75rem;
+    }
+    .stage-cos {
+      font-size: .78rem;
+      color: var(--muted);
+      font-style: italic;
+      line-height: 1.5;
+    }
+    @media (max-width: 768px) {
+      .timeline-track {
+        grid-template-columns: 1fr;
+        gap: 0;
+      }
+      .timeline-track::before { display: none; }
+      .stage {
+        flex-direction: row;
+        text-align: left;
+        gap: 1.5rem;
+        padding: 1.75rem 0 1.75rem 1.5rem;
+        border-left: 2px solid var(--border);
+        margin-left: 1.5rem;
+      }
+      .stage.active { border-left-color: var(--accent); }
+      .stage-dot {
+        position: absolute;
+        left: -8px;
+        top: 2rem;
+        margin: 0;
+      }
+      .stage-role {
+        height: auto;
+        align-items: flex-start;
+        justify-content: flex-start;
+        margin-bottom: .3rem;
+        font-size: 1rem;
+      }
+      .stage-vline { display: none; }
+      .stage-body { flex: 1; }
+    }
+
+    /* ─── INDUSTRIES ──────────────────────────────────── */
+    #industries { background: var(--white); }
+
+    .industry-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.25rem;
+    }
+    .industry-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.5rem 1.25rem;
+      position: relative;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      transition: transform .2s, box-shadow .2s;
+    }
+    .industry-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); }
+    .industry-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 4px;
+      background: var(--navy);
+      transition: background .2s;
+    }
+    .industry-card:hover::before { background: var(--accent); }
+    .ind-name {
+      font-size: .95rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: .45rem;
+      line-height: 1.35;
+    }
+    .ind-desc {
+      font-size: .8rem;
+      color: var(--text);
+      font-weight: 300;
+      line-height: 1.55;
+    }
+    @media (max-width: 768px) { .industry-grid { grid-template-columns: repeat(2,1fr); } }
+    @media (max-width: 440px)  { .industry-grid { grid-template-columns: 1fr; } }
+
+    /* ─── STRENGTHS ───────────────────────────────────── */
+    #strengths { background: var(--bg); }
+
+    .str-row-top {
+      display: grid;
+      grid-template-columns: repeat(4,1fr);
+      gap: 1.25rem;
+      margin-bottom: 1.25rem;
+    }
+    .str-row-bot {
+      display: grid;
+      grid-template-columns: repeat(3,1fr);
+      gap: 1.25rem;
+      max-width: calc(75% + .3rem);
+      margin: 0 auto;
+    }
+    .str-card {
+      border-radius: 10px;
+      padding: 1.75rem 1.5rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .str-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 4px;
+      background: var(--accent);
+    }
+    .str-card.dark { background: var(--navy); }
+    .str-card.light {
+      background: var(--white);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+    }
+    .str-title {
+      font-size: .97rem;
+      font-weight: 700;
+      line-height: 1.35;
+      margin-bottom: .65rem;
+    }
+    .str-card.dark .str-title { color: var(--white); }
+    .str-card.light .str-title { color: var(--navy); }
+    .str-bar {
+      width: 36px; height: 2px;
+      background: var(--accent);
+      margin-bottom: .65rem;
+    }
+    .str-desc {
+      font-size: .83rem;
+      font-weight: 300;
+      line-height: 1.65;
+    }
+    .str-card.dark .str-desc { color: var(--ice-blue); }
+    .str-card.light .str-desc { color: var(--text); }
+    @media (max-width: 900px) {
+      .str-row-top { grid-template-columns: repeat(2,1fr); }
+      .str-row-bot { grid-template-columns: repeat(2,1fr); max-width: 100%; }
+    }
+    @media (max-width: 480px) {
+      .str-row-top, .str-row-bot { grid-template-columns: 1fr; max-width: 100%; }
+    }
+
+    /* ─── LEADERSHIP ──────────────────────────────────── */
+    #leadership { background: var(--white); }
+
+    .lead-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.4fr;
+      gap: 3.5rem;
+      align-items: start;
+    }
+    .stat-row {
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+      margin-bottom: 2.25rem;
+    }
+    .stat-bar {
+      width: 5px;
+      height: 68px;
+      background: var(--accent);
+      border-radius: 3px;
+      flex-shrink: 0;
+    }
+    .stat-val {
+      font-size: clamp(2rem,4vw,3rem);
+      font-weight: 800;
+      color: var(--navy);
+      letter-spacing: -.04em;
+      line-height: 1;
+    }
+    .stat-desc {
+      font-size: .875rem;
+      color: var(--text);
+      font-weight: 300;
+      line-height: 1.55;
+      margin-top: .3rem;
+    }
+    .init-panel {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 2.25rem 2rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .init-panel::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 4px;
+      background: var(--accent);
+    }
+    .init-panel h3 {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 1.5rem;
+    }
+    .init-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 1.1rem;
+    }
+    .init-list li {
+      display: flex;
+      gap: .85rem;
+      font-size: .9rem;
+      color: var(--text);
+      font-weight: 300;
+      line-height: 1.65;
+    }
+    .init-list li::before {
+      content: '→';
+      color: var(--accent);
+      font-weight: 600;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+    @media (max-width: 768px) { .lead-grid { grid-template-columns: 1fr; gap: 2.5rem; } }
+
+    /* ─── OUTCOMES ────────────────────────────────────── */
+    #outcomes { background: var(--bg); }
+
+    .out-grid {
+      display: grid;
+      grid-template-columns: repeat(3,1fr);
+      gap: 1.25rem;
+    }
+    .out-card {
+      border-radius: 10px;
+      padding: 2rem 1.75rem;
+      overflow: hidden;
+    }
+    .out-card.dark { background: var(--navy); }
+    .out-card.light {
+      background: var(--white);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+    }
+    .out-stat {
+      font-size: clamp(2rem,4vw,2.75rem);
+      font-weight: 800;
+      color: var(--accent);
+      letter-spacing: -.04em;
+      line-height: 1;
+      margin-bottom: .2rem;
+    }
+    .out-stat-lbl {
+      font-size: .8rem;
+      font-weight: 300;
+      margin-bottom: 1.1rem;
+    }
+    .out-card.dark .out-stat-lbl { color: var(--ice-blue); }
+    .out-card.light .out-stat-lbl { color: var(--muted); }
+    .out-title {
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: .65rem;
+    }
+    .out-card.dark .out-title { color: var(--white); }
+    .out-card.light .out-title { color: var(--navy); }
+    .out-bar { width: 36px; height: 2px; background: var(--accent); margin-bottom: 1rem; }
+    .out-items {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: .65rem;
+    }
+    .out-items li {
+      font-size: .83rem;
+      font-weight: 300;
+      line-height: 1.6;
+      padding-left: 1rem;
+      position: relative;
+    }
+    .out-items li::before {
+      content: '•';
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+    }
+    .out-card.dark .out-items li { color: var(--ice-blue); }
+    .out-card.light .out-items li { color: var(--text); }
+    @media (max-width: 768px) { .out-grid { grid-template-columns: 1fr; } }
+
+    /* ─── ACHIEVEMENTS ────────────────────────────────── */
+    #achievements {
+      background: var(--navy);
+      position: relative;
+      overflow: hidden;
+    }
+    #achievements::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 20% 50%, rgba(67,97,238,.15) 0%, transparent 60%);
+      pointer-events: none;
+    }
+    #achievements .section-title { color: var(--white); }
+    #achievements .section-sub   { color: var(--ice-blue); opacity: .7; }
+
+    .ach-grid {
+      display: grid;
+      grid-template-columns: repeat(2,1fr);
+      gap: 1.5rem;
+      position: relative;
+      z-index: 1;
+    }
+    .ach-card {
+      background: var(--white);
+      border-radius: 10px;
+      padding: 2rem 2rem 2rem 2.5rem;
+      display: flex;
+      gap: 1.75rem;
+      align-items: flex-start;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 4px 24px rgba(0,0,0,.18);
+      transition: transform .2s;
+    }
+    .ach-card:hover { transform: translateY(-3px); }
+    .ach-card::before {
+      content: '';
+      position: absolute;
+      left: 0; top: 0; bottom: 0;
+      width: 5px;
+      background: var(--accent);
+    }
+    .ach-left { flex-shrink: 0; min-width: 100px; }
+    .ach-stat {
+      font-size: clamp(2.4rem,5vw,3.4rem);
+      font-weight: 800;
+      color: var(--navy);
+      letter-spacing: -.05em;
+      line-height: 1;
+    }
+    .ach-unit {
+      font-size: .75rem;
+      color: var(--accent);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: .07em;
+      margin-top: .25rem;
+    }
+    .ach-ctx {
+      font-size: .9rem;
+      color: var(--text);
+      font-weight: 300;
+      line-height: 1.65;
+      padding-top: .25rem;
+    }
+    @media (max-width: 640px) { .ach-grid { grid-template-columns: 1fr; } }
+
+    /* ─── CLOSING ─────────────────────────────────────── */
+    #closing {
+      background: var(--navy);
+      padding-top: 0;
+    }
+    .closing-sep {
+      width: 100%;
+      height: 1px;
+      background: rgba(255,255,255,.1);
+      margin-bottom: 5rem;
+    }
+    #closing .section-title { color: var(--white); }
+    #closing .section-sub   { color: var(--ice-blue); opacity: .85; }
+
+    .vp-grid {
+      display: grid;
+      grid-template-columns: repeat(2,1fr);
+      gap: 1.5rem;
+      margin-bottom: 4.5rem;
+    }
+    .vp-card {
+      background: var(--card-navy);
+      border: 1px solid rgba(67,97,238,.5);
+      border-radius: 10px;
+      padding: 2.25rem 2rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .vp-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 4px;
+      background: var(--accent);
+    }
+    .vp-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--white);
+      line-height: 1.4;
+      margin-bottom: 1.1rem;
+    }
+    .vp-desc {
+      font-size: .9rem;
+      color: var(--ice-blue);
+      font-weight: 300;
+      line-height: 1.75;
+    }
+    .closing-quote {
+      text-align: center;
+      font-size: 1.2rem;
+      font-style: italic;
+      font-weight: 300;
+      color: var(--white);
+      margin-bottom: 1.25rem;
+    }
+    .closing-byline {
+      text-align: center;
+      font-size: .88rem;
+      color: var(--ice-blue);
+      opacity: .7;
+    }
+    @media (max-width: 640px) { .vp-grid { grid-template-columns: 1fr; } }
+
+    /* ─── FOOTER ──────────────────────────────────────── */
+    footer {
+      background: var(--navy);
+      border-top: 1px solid rgba(255,255,255,.08);
+      padding: 1.75rem 2rem;
+      text-align: center;
+    }
+    footer p {
+      font-size: .78rem;
+      color: var(--ice-blue);
+      opacity: .5;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ─── NAV ─────────────────────────────────────────── -->
+  <nav id="nav">
+    <div class="nav-inner">
+      <a href="#hero" class="nav-logo">Serena Chechile</a>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#journey">Journey</a></li>
+        <li><a href="#industries">Industries</a></li>
+        <li><a href="#strengths">Strengths</a></li>
+        <li><a href="#leadership">Leadership</a></li>
+        <li><a href="#achievements">Achievements</a></li>
+        <li><a href="#closing">Contact</a></li>
+      </ul>
+      <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ─── HERO ─────────────────────────────────────────── -->
+  <section id="hero">
+    <div class="hero-accent-bar"></div>
+    <div class="hero-inner">
+      <h1 class="hero-name fade-up">Serena Chechile</h1>
+      <p class="hero-title fade-up delay-1">Senior Director of Design</p>
+      <p class="hero-tagline fade-up delay-2">Building Design Organizations That Deliver at Scale</p>
+      <div class="hero-divider fade-up delay-3"></div>
+      <div class="hero-stats fade-up delay-4">
+        <div>
+          <div class="hero-stat-val">30+</div>
+          <div class="hero-stat-lbl">Years of<br>Experience</div>
+        </div>
+        <div>
+          <div class="hero-stat-val">7</div>
+          <div class="hero-stat-lbl">Patents<br>Awarded</div>
+        </div>
+        <div>
+          <div class="hero-stat-val">50+</div>
+          <div class="hero-stat-lbl">Team Members<br>Led</div>
+        </div>
+        <div>
+          <div class="hero-stat-val">4</div>
+          <div class="hero-stat-lbl">Disciplines<br>Mastered</div>
+        </div>
+      </div>
+    </div>
+    <a href="#about" class="hero-scroll" aria-label="Scroll down">
+      <span>Scroll</span>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 5v14M5 12l7 7 7-7"/>
+      </svg>
+    </a>
+  </section>
+
+  <!-- ─── ABOUT ─────────────────────────────────────────── -->
+  <section id="about">
+    <div class="container">
+      <div class="section-eyebrow fade-up">Background</div>
+      <h2 class="section-title fade-up delay-1">About Me</h2>
+      <p class="section-sub fade-up delay-2">Technologist. Designer. Leader.</p>
+
+      <div class="cred-grid">
+        <div class="cred-card fade-up delay-1">
+          <div class="cred-val">BSc</div>
+          <div class="cred-lbl">Computer Science</div>
+        </div>
+        <div class="cred-card fade-up delay-2">
+          <div class="cred-val">MSc</div>
+          <div class="cred-lbl">Human Factors &amp; Information Design</div>
+        </div>
+        <div class="cred-card fade-up delay-3">
+          <div class="cred-val">30+</div>
+          <div class="cred-lbl">Years of Experience in Product &amp; Design</div>
+        </div>
+        <div class="cred-card fade-up delay-4">
+          <div class="cred-val">7</div>
+          <div class="cred-lbl">Patents Awarded</div>
+        </div>
+      </div>
+
+      <p class="bio fade-up">
+        A rare cross-disciplinary executive — developer, designer, product manager, and design leader —
+        uniquely equipped to bridge technology, user experience, and business strategy. I've spent 30+ years
+        building the organizations, systems, and cultures that let design teams do their best work and drive
+        measurable outcomes at enterprise scale.
+      </p>
+
+      <div class="tags fade-up delay-1">
+        <span class="tag">Developer-Turned-Design Executive</span>
+        <span class="tag">Enterprise Platform Scale</span>
+        <span class="tag">Open Source Contributor</span>
+        <span class="tag">AI-Forward Practitioner</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── JOURNEY ───────────────────────────────────────── -->
+  <section id="journey">
+    <div class="container">
+      <div class="section-eyebrow fade-up">Career Arc</div>
+      <h2 class="section-title fade-up delay-1">My Journey</h2>
+      <p class="section-sub fade-up delay-2">A multi-disciplinary career path that informs every leadership decision</p>
+
+      <div class="timeline-wrap">
+        <div class="timeline-track">
+
+          <div class="stage fade-up delay-1">
+            <div class="stage-role">Developer</div>
+            <div class="stage-vline"></div>
+            <div class="stage-dot"></div>
+            <div class="stage-body">
+              <div class="stage-period">Early Career</div>
+              <div class="stage-desc">Built software engineering foundations — code, systems, and technical architecture from the inside out</div>
+              <div class="stage-cos">Computervision<br>EMC Corporation</div>
+            </div>
+          </div>
+
+          <div class="stage fade-up delay-2">
+            <div class="stage-role">Designer</div>
+            <div class="stage-vline"></div>
+            <div class="stage-dot"></div>
+            <div class="stage-body">
+              <div class="stage-period">UX Leadership</div>
+              <div class="stage-desc">Led UX for complex developer tools, platform products, and open source — PatternFly, OpenShift Console</div>
+              <div class="stage-cos">Red Hat</div>
+            </div>
+          </div>
+
+          <div class="stage fade-up delay-3">
+            <div class="stage-role">Product Manager</div>
+            <div class="stage-vline"></div>
+            <div class="stage-dot"></div>
+            <div class="stage-body">
+              <div class="stage-period">Product Strategy</div>
+              <div class="stage-desc">End-to-end product ownership — vision definition, platform architecture, roadmap, and cross-functional alignment</div>
+              <div class="stage-cos">Red Hat · Instacart</div>
+            </div>
+          </div>
+
+          <div class="stage active fade-up delay-4">
+            <div class="stage-role">Executive</div>
+            <div class="stage-vline"></div>
+            <div class="stage-dot"></div>
+            <div class="stage-body">
+              <div class="stage-period">Today</div>
+              <div class="stage-desc">Scaling design organizations, shaping platform strategy, and driving business outcomes at enterprise scale</div>
+              <div class="stage-cos">Enterprise Scale</div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── INDUSTRIES ────────────────────────────────────── -->
+  <section id="industries">
+    <div class="container">
+      <div class="section-eyebrow fade-up">Domain Experience</div>
+      <h2 class="section-title fade-up delay-1">Industries &amp; Domains</h2>
+      <p class="section-sub fade-up delay-2">Broad experience informing deep enterprise platform expertise</p>
+
+      <div class="industry-grid">
+        <div class="industry-card fade-up delay-1">
+          <div class="ind-name">Enterprise Software</div>
+          <div class="ind-desc">Complex platform experiences at scale</div>
+        </div>
+        <div class="industry-card fade-up delay-2">
+          <div class="ind-name">Developer Tools</div>
+          <div class="ind-desc">IDEs, portals, CI/CD, OpenShift Console</div>
+        </div>
+        <div class="industry-card fade-up delay-3">
+          <div class="ind-name">Open Source</div>
+          <div class="ind-desc">Janus community, Backstage, PatternFly</div>
+        </div>
+        <div class="industry-card fade-up delay-4">
+          <div class="ind-name">Cloud &amp; Infrastructure</div>
+          <div class="ind-desc">Red Hat, OpenShift, CloudForms</div>
+        </div>
+        <div class="industry-card fade-up delay-1">
+          <div class="ind-name">Food Safety &amp; Inspections</div>
+          <div class="ind-desc">Fully digital mobile inspection platform</div>
+        </div>
+        <div class="industry-card fade-up delay-2">
+          <div class="ind-name">Real Estate Tech</div>
+          <div class="ind-desc">RE transaction UX &amp; platforms</div>
+        </div>
+        <div class="industry-card fade-up delay-3">
+          <div class="ind-name">Retail &amp; eCommerce</div>
+          <div class="ind-desc">Developer tools &amp; internal tooling</div>
+        </div>
+        <div class="industry-card fade-up delay-4">
+          <div class="ind-name">FinTech / Employee Benefits</div>
+          <div class="ind-desc">Mobile-first payment &amp; benefits UX</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── STRENGTHS ─────────────────────────────────────── -->
+  <section id="strengths">
+    <div class="container">
+      <div class="section-eyebrow fade-up">What I Do Best</div>
+      <h2 class="section-title fade-up delay-1">Core Strengths</h2>
+      <p class="section-sub fade-up delay-2">Seven pillars of executive design leadership</p>
+
+      <div class="str-row-top">
+        <div class="str-card dark fade-up delay-1">
+          <div class="str-title">Strategic Leadership</div>
+          <div class="str-bar"></div>
+          <div class="str-desc">Product vision, platform strategy, and long-range roadmap alignment with business goals</div>
+        </div>
+        <div class="str-card dark fade-up delay-2">
+          <div class="str-title">Org Design &amp; Scaling</div>
+          <div class="str-bar"></div>
+          <div class="str-desc">Built 50+ person teams across 5 global locations; consolidated footprint by 55%</div>
+        </div>
+        <div class="str-card dark fade-up delay-3">
+          <div class="str-title">Cross-Functional Impact</div>
+          <div class="str-bar"></div>
+          <div class="str-desc">Embedded UX at every leadership level through a quad model with Engineering &amp; Product</div>
+        </div>
+        <div class="str-card dark fade-up delay-4">
+          <div class="str-title">Operational Excellence</div>
+          <div class="str-bar"></div>
+          <div class="str-desc">AI-enabled workflows, listening strategies, and OKR frameworks that drive quality at scale</div>
+        </div>
+      </div>
+
+      <div class="str-row-bot">
+        <div class="str-card light fade-up delay-1">
+          <div class="str-title">Executive Influence</div>
+          <div class="str-bar"></div>
+          <div class="str-desc">Secured design's seat at the C-suite table; shaped enterprise platform strategies</div>
+        </div>
+        <div class="str-card light fade-up delay-2">
+          <div class="str-title">Change Management</div>
+          <div class="str-bar"></div>
+          <div class="str-desc">Led workforce location transformations, operating model shifts, and design culture change</div>
+        </div>
+        <div class="str-card light fade-up delay-3">
+          <div class="str-title">Mentorship &amp; Growth</div>
+          <div class="str-bar"></div>
+          <div class="str-desc">Grew designers, researchers, and writers into senior leaders and cross-functional partners</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── LEADERSHIP ────────────────────────────────────── -->
+  <section id="leadership">
+    <div class="container">
+      <div class="section-eyebrow fade-up">People &amp; Org</div>
+      <h2 class="section-title fade-up delay-1">Building &amp; Scaling Design Organizations</h2>
+      <p class="section-sub fade-up delay-2">People leadership, operating models, and design culture at enterprise scale</p>
+
+      <div class="lead-grid">
+        <div>
+          <div class="stat-row fade-up delay-1">
+            <div class="stat-bar"></div>
+            <div>
+              <div class="stat-val">50+</div>
+              <div class="stat-desc">Designers, researchers &amp; writers led across 5 global locations</div>
+            </div>
+          </div>
+          <div class="stat-row fade-up delay-2">
+            <div class="stat-bar"></div>
+            <div>
+              <div class="stat-val">55%</div>
+              <div class="stat-desc">Real estate footprint reduction — consolidated 11 sites into 5 strategic hubs</div>
+            </div>
+          </div>
+          <div class="stat-row fade-up delay-3">
+            <div class="stat-bar"></div>
+            <div>
+              <div class="stat-val">4×</div>
+              <div class="stat-desc">Operating model transformation — UX embedded in every product quad</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="init-panel fade-up delay-2">
+          <h3>Key Organizational Initiatives</h3>
+          <ul class="init-list">
+            <li>Embedded Experience Lead in quad model at every product team level — securing design's seat at the table</li>
+            <li>Developed comprehensive listening strategy: CX Survey, Design Partner Program, Adobe Analytics integration</li>
+            <li>Transformed UX operating model, driving design-led culture across a 55k+ engineering organization</li>
+            <li>Built AI-enabled workflows across the software supply chain — reducing manual toil and improving velocity</li>
+            <li>Standardized customer feedback and feature intake, improving planning and delivery of highest-impact capabilities</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── OUTCOMES ──────────────────────────────────────── -->
+  <section id="outcomes" style="background: var(--bg);">
+    <div class="container">
+      <div class="section-eyebrow fade-up">Business Impact</div>
+      <h2 class="section-title fade-up delay-1">Connecting Design to Business Outcomes</h2>
+      <p class="section-sub fade-up delay-2">Translating user insights into platform capabilities that drive measurable results</p>
+
+      <div class="out-grid">
+        <div class="out-card dark fade-up delay-1">
+          <div class="out-stat">55k+</div>
+          <div class="out-stat-lbl">developers served</div>
+          <div class="out-title">Developer Experience</div>
+          <div class="out-bar"></div>
+          <ul class="out-items">
+            <li>Decreased cognitive load — reduced context switching, information overload, and standardization gaps</li>
+            <li>Led vision and IA strategy for the internal developer portal serving the entire engineering community</li>
+            <li>Enabled 10+ Red Hat products integrated into the OpenShift Console developer experience</li>
+          </ul>
+        </div>
+
+        <div class="out-card light fade-up delay-2">
+          <div class="out-stat">40k</div>
+          <div class="out-stat-lbl">MAU at GA</div>
+          <div class="out-title">Platform Growth</div>
+          <div class="out-bar"></div>
+          <ul class="out-items">
+            <li>Grew from 1k Alpha to 15k Open Beta to 40k Monthly Active Users in first 3 months of GA</li>
+            <li>Initiated Janus open source community for Internal Developer Platforms built on Backstage</li>
+            <li>Topology View: Core77 Design Award Runner Up + Community Choice recognition</li>
+          </ul>
+        </div>
+
+        <div class="out-card dark fade-up delay-3">
+          <div class="out-stat">30%</div>
+          <div class="out-stat-lbl">faster deployments</div>
+          <div class="out-title">Operational Impact</div>
+          <div class="out-bar"></div>
+          <ul class="out-items">
+            <li>AI-assisted change approvals improved deployment speed by 30% and reduced manual toil</li>
+            <li>Standardized feedback intake improved engineering planning and delivery of high-impact capabilities</li>
+            <li>Connected user insights to OKRs via Design Partner Program and analytics implementation</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── ACHIEVEMENTS ──────────────────────────────────── -->
+  <section id="achievements">
+    <div class="container">
+      <div class="section-eyebrow fade-up" style="color:var(--ice-blue);opacity:.8;">Results</div>
+      <h2 class="section-title fade-up delay-1">Selected Achievements</h2>
+      <p class="section-sub fade-up delay-2">Numbers that represent the work</p>
+
+      <div class="ach-grid">
+        <div class="ach-card fade-up delay-1">
+          <div class="ach-left">
+            <div class="ach-stat">40k</div>
+            <div class="ach-unit">Monthly Active Users</div>
+          </div>
+          <div class="ach-ctx">Grew from 1k Alpha to 15k Open Beta to 40k MAU within the first 3 months of General Availability</div>
+        </div>
+        <div class="ach-card fade-up delay-2">
+          <div class="ach-left">
+            <div class="ach-stat">30%</div>
+            <div class="ach-unit">Faster Deployments</div>
+          </div>
+          <div class="ach-ctx">AI-assisted change approvals reduced manual toil and improved overall deployment speed and quality</div>
+        </div>
+        <div class="ach-card fade-up delay-3">
+          <div class="ach-left">
+            <div class="ach-stat">55%</div>
+            <div class="ach-unit">Footprint Reduction</div>
+          </div>
+          <div class="ach-ctx">Consolidated 50+ employees across 11 sites into 5 strategic global hubs via workforce location strategy</div>
+        </div>
+        <div class="ach-card fade-up delay-4">
+          <div class="ach-left">
+            <div class="ach-stat">7</div>
+            <div class="ach-unit">Patents Awarded</div>
+          </div>
+          <div class="ach-ctx">Including interactive data visualization and graphical UI for exploring distributed software applications</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── CLOSING ───────────────────────────────────────── -->
+  <section id="closing">
+    <div class="closing-sep"></div>
+    <div class="container">
+      <div class="section-eyebrow fade-up" style="color:var(--ice-blue);opacity:.8;">What I Bring</div>
+      <h2 class="section-title fade-up delay-1">Two Things, Above All Else</h2>
+      <p class="section-sub fade-up delay-2">Why I do what I do, and how I do it</p>
+
+      <div class="vp-grid">
+        <div class="vp-card fade-up delay-1">
+          <div class="vp-title">I build &amp; scale<br>high-performing design organizations</div>
+          <div class="vp-desc">From hiring and mentoring to operating models, location strategy, and culture — I create the conditions where design teams thrive, grow, and deliver consistently at enterprise scale.</div>
+        </div>
+        <div class="vp-card fade-up delay-2">
+          <div class="vp-title">I connect design directly<br>to business outcomes</div>
+          <div class="vp-desc">I translate user insights into platform strategy, executive influence, and measurable results — ensuring design has a seat at the table and earns it every quarter.</div>
+        </div>
+      </div>
+
+      <p class="closing-quote fade-up">Ready to build something great together.</p>
+      <p class="closing-byline fade-up delay-1">Serena Chechile &nbsp;·&nbsp; Senior Director of Design</p>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2026 Serena Chechile. All rights reserved.</p>
+  </footer>
+
+  <script>
+    // ── Hamburger menu
+    const hamburger = document.getElementById('hamburger');
+    const navLinks  = document.getElementById('nav-links');
+    hamburger.addEventListener('click', () => {
+      hamburger.classList.toggle('open');
+      navLinks.classList.toggle('open');
+    });
+    // Close menu when a link is clicked
+    navLinks.querySelectorAll('a').forEach(a => {
+      a.addEventListener('click', () => {
+        hamburger.classList.remove('open');
+        navLinks.classList.remove('open');
+      });
+    });
+
+    // ── Nav scroll shadow + active link
+    const nav      = document.getElementById('nav');
+    const sections = document.querySelectorAll('section[id]');
+    const allLinks = document.querySelectorAll('.nav-links a');
+
+    function setActive() {
+      let current = '';
+      sections.forEach(sec => {
+        const top = sec.offsetTop - 100;
+        if (window.scrollY >= top) current = sec.id;
+      });
+      allLinks.forEach(a => {
+        a.classList.toggle('active', a.getAttribute('href') === '#' + current);
+      });
+      nav.classList.toggle('scrolled', window.scrollY > 10);
+    }
+    window.addEventListener('scroll', setActive, { passive: true });
+    setActive();
+
+    // ── Fade-up on scroll
+    const faders = document.querySelectorAll('.fade-up');
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    faders.forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
